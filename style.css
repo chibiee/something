@@ -1,0 +1,175 @@
+/* ================= GLOBAL SETTINGS ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Fredoka', sans-serif;
+  -webkit-tap-highlight-color: transparent; /* Smooth mobile tapping */
+}
+
+body, html {
+  height: 100%;
+  width: 100%;
+  overflow: hidden; 
+  background-color: #0a1932;
+}
+
+/* ================= BACKGROUND (WORKING VERSION) ================= */
+#bg-image {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* This is the path and z-index that worked for you */
+  background: linear-gradient(rgba(10, 25, 50, 0.6), rgba(10, 25, 50, 0.6)), 
+              url('images/lovely.jpg') center/cover no-repeat;
+  filter: blur(4px);
+  z-index: 1; 
+  transform: scale(1.1);
+}
+
+/* ================= INTRO POPUP ================= */
+#intro-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(57, 100, 173, 0.95);
+  color: #a0d8ff;
+  padding: 30px 40px;
+  border-radius: 25px;
+  text-align: center;
+  font-size: 1.4rem;
+  z-index: 100;
+  opacity: 0;
+  transition: opacity 1s ease;
+  pointer-events: none;
+}
+
+/* ================= CARD CONTAINER ================= */
+.card-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 50;
+  pointer-events: none;
+}
+
+/* ================= COFFEE PAPER CARD ================= */
+.paper-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.95);
+  max-width: 450px;
+  width: 90%;
+  min-height: 350px;
+  padding: 40px 30px 100px 30px;
+  
+  background: #c4a484; 
+  background-image: radial-gradient(#b08d6a 1px, transparent 1px);
+  background-size: 20px 20px;
+  
+  border-radius: 35px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  display: none; 
+  opacity: 0;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #3e2723;
+  text-align: center;
+}
+
+.paper-card.show {
+  display: flex !important;
+  opacity: 1 !important;
+  transform: translate(-50%, -50%) scale(1);
+  pointer-events: auto;
+  z-index: 60;
+}
+
+.paper-card.hide {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.05);
+  pointer-events: none;
+}
+
+/* Page 1 Special Style */
+#page1 p {
+  font-size: 1.8rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.paper-card p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* ================= BUBBLY BUTTONS ================= */
+.next-btn, .back-btn {
+  position: absolute;
+  bottom: 25px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 50px;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.next-btn {
+  right: 25px;
+  background: #87ceeb; /* Sky Blue */
+  color: white;
+  box-shadow: 0 5px 0 #5facc9;
+}
+
+.back-btn {
+  left: 25px;
+  background: #fdf5e6; /* Cream */
+  color: #3e2723;
+  box-shadow: 0 5px 0 #d9cfbc;
+}
+
+.next-btn:active, .back-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 transparent;
+}
+
+/* ================= FINAL SEQUENCE ================= */
+.final-sequence {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: white;
+  z-index: 150;
+  width: 90%;
+}
+
+.final-text {
+  font-size: 1.8rem;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+  text-shadow: 0 0 15px rgba(135, 206, 235, 0.6);
+}
+
+/* ================= MOBILE OPTIMIZATION ================= */
+@media (max-width: 480px) {
+  .paper-card {
+    padding: 30px 20px 90px 20px;
+    min-height: 320px;
+  }
+  #page1 p { font-size: 1.5rem; }
+  .paper-card p { font-size: 1rem; }
+  .next-btn, .back-btn { padding: 10px 20px; font-size: 0.9rem; }
+}
